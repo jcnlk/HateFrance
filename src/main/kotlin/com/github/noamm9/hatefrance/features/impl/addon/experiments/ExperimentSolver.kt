@@ -119,12 +119,13 @@ internal class ExperimentSolver {
 
     private fun control(cells: List<Cell>) = cells.firstOrNull { it.slot == 49 }?.itemId
 
-    private fun isSequenceItem(id: String) =
-        id.endsWith("_dye") || id == "minecraft:lapis_lazuli" || id == "minecraft:bone_meal"
+    // black and brown dyes are ink sacs and cocoa beans
+    private fun isSequenceItem(id: String) = id.endsWith("_dye") || id in LEGACY_DYES
 
     private companion object {
         const val GLOWSTONE = "minecraft:glowstone"
         const val CLOCK = "minecraft:clock"
+        val LEGACY_DYES = setOf("minecraft:ink_sac", "minecraft:cocoa_beans", "minecraft:lapis_lazuli", "minecraft:bone_meal")
 
         // no more xp after these
         const val MAX_CHAIN = 15
