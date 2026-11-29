@@ -17,6 +17,8 @@ Formerly known as **DancingSquared**.
 <details>
 <summary><b>Addon</b></summary>
 
+- **Auto Book Combine**
+  - Combines matching enchanted books from your inventory in the SkyBlock Anvil.
 - **Auto Clicker**
   - Repeats left or right clicks while the configured key or mouse button is held.
 - **AutoExperiments**

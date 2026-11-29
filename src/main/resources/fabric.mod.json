@@ -3,7 +3,7 @@
     "id": "${mod_id}",
     "version": "${version}",
     "name": "${mod_name}",
-    "description": "Client-side NoammAddons extension for Hypixel SkyBlock with Dance Room automation, experiment solvers, and configurable auto-clicking.",
+    "description": "Client-side NoammAddons extension for Hypixel SkyBlock with Dance Room automation, experiment solvers, book combining, and configurable auto-clicking.",
     "authors": [
         "Noamm",
         "jcnlk"
