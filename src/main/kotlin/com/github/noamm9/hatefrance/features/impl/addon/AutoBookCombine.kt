@@ -5,6 +5,7 @@ import com.github.noamm9.config.types.SliderSetting
 import com.github.noamm9.config.types.ToggleSetting
 import com.github.noamm9.event.impl.TickEvent
 import com.github.noamm9.features.Feature
+import com.github.noamm9.hatefrance.utils.ContainerUtils.activeContainer
 import com.github.noamm9.utils.ChatUtils
 import com.github.noamm9.utils.ChatUtils.unformattedText
 import com.github.noamm9.utils.GuiUtils
@@ -106,9 +107,7 @@ object AutoBookCombine : Feature(
 
     private fun currentAnvil(): AbstractContainerScreen<*>? {
         if (!LocationUtils.inSkyblock) return null
-        val screen = mc.gui.screen() as? AbstractContainerScreen<*> ?: return null
-        if (mc.player?.containerMenu !== screen.menu || screen.title.unformattedText != "Anvil") return null
-        return screen
+        return activeContainer()?.takeIf { it.title.unformattedText == "Anvil" }
     }
 
     private fun reset() {

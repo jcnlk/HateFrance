@@ -18,6 +18,9 @@ import java.util.*
 object ContainerUtils {
     private val itemIds = IdentityHashMap<Item, String>()
 
+    internal fun activeContainer(): AbstractContainerScreen<*>? =
+        (mc.gui.screen() as? AbstractContainerScreen<*>)?.takeIf { it.menu === mc.player?.containerMenu }
+
     /**
      * [lines] of a menu slot, empty for empty slots
      */

@@ -21,6 +21,8 @@ Formerly known as **DancingSquared**.
   - Combines matching enchanted books from your inventory in the SkyBlock Anvil.
 - **Auto Clicker**
   - Repeats left or right clicks while the configured key or mouse button is held.
+- **Auto Harp**
+  - Automatically plays the selected song on Melody's Harp or a Personal Harp.
 - **AutoExperiments**
   - Automatically plays the Experimentation Table and claims its rewards.
 - **DancingSquared**

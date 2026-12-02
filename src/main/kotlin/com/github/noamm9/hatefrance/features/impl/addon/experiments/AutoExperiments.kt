@@ -8,6 +8,7 @@ import com.github.noamm9.event.impl.TickEvent
 import com.github.noamm9.event.impl.WorldChangeEvent
 import com.github.noamm9.features.Feature
 import com.github.noamm9.hatefrance.features.impl.addon.experiments.ExperimentTable.warn
+import com.github.noamm9.hatefrance.utils.ContainerUtils.activeContainer
 import com.github.noamm9.hatefrance.utils.ContainerUtils.itemId
 import com.github.noamm9.hatefrance.utils.ContainerUtils.serverItem
 import com.github.noamm9.utils.ChatUtils.removeFormatting
@@ -93,7 +94,7 @@ object AutoExperiments : Feature(
                 checkReopened(now)
                 return@register
             }
-            if (mc.gui.screen() !== screen || player.containerMenu !== screen.menu) return@register reset()
+            if (activeContainer() !== screen) return@register reset()
 
             when {
                 superpairs.active -> playSuperpairs(screen, now)
