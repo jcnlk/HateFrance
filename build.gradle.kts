@@ -113,6 +113,12 @@ publishing {
 }
 
 loom {
+    mods {
+        create(project.property("mod_id") as String) {
+            sourceSet(sourceSets.main.get())
+        }
+    }
+
     runConfigs.named("client") {
         generateRunConfig.set(true)
         jvmArguments.addAll(
