@@ -21,8 +21,9 @@ import com.github.noamm9.utils.items.ItemUtils.lore
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 
 object AutoExperiments : Feature(
-    name = "AutoExperiments",
-    description = "Automatically plays the Experimentation Table and claims its rewards."
+    name = "Auto Experiments",
+    description = "Automatically plays the Experimentation Table and claims its rewards.",
+    jsonName = "AutoExperiments"
 ) {
     private val clickDelay by RangeSliderSetting("Click Delay", 200 to 250, 100, 2000, 10, "ms")
         .jsonName("Click Delay Range")

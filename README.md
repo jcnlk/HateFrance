@@ -23,7 +23,7 @@ Formerly known as **DancingSquared**.
   - Repeats left or right clicks while the configured key or mouse button is held.
 - **Auto Harp**
   - Automatically plays the selected song on Melody's Harp or a Personal Harp.
-- **AutoExperiments**
+- **Auto Experiments**
   - Automatically plays the Experimentation Table and claims its rewards.
 - **DancingSquared**
   - Completes the Dance Room sequence in the Rift Mirrorverse.
