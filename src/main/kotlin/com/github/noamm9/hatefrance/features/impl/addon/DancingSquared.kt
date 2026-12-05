@@ -18,7 +18,14 @@ import net.minecraft.network.protocol.game.ClientboundSoundPacket
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
 
-object DancingSquared : Feature("Automatically completes the Dance Room puzzle") {
+object DancingSquared : Feature(
+    description = """
+        Automatically completes the Dance Room puzzle.
+
+        §cBefore starting, turn off "Play music" in SkyBlock.
+        §cIf you use Sodium, turn off its FPS limiter and choose "Minimized" for "Reduce FPS when"
+    """.trimIndent()
+) {
     private val debug get() = NoammAddons.debugFlags.contains("dancing")
 
     private val pitchList = hashSetOf(0.52380955f, 1.0476191f, 0.6984127f, 0.8888889f)
