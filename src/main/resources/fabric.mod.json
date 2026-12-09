@@ -27,10 +27,7 @@
         "fabricloader": ">=${loader_version}",
         "fabric-language-kotlin": ">=${kotlin_loader_version}",
         "fabric-api": "*",
-        "noammaddons": [
-            "${noammaddons_version}",
-            "999.0.0"
-        ],
+        "noammaddons": ">=${noammaddons_version}",
         "minecraft": "${minecraft_version}"
     },
     "suggests": {
@@ -38,8 +35,5 @@
     },
     "breaks": {
         "dancingsquared": "*"
-    },
-    "custom": {
-        "noammaddons-version": "${noammaddons_version}"
     }
 }
