@@ -10,12 +10,12 @@ The project was formerly called **DancingSquared**.
 
 1. Use Minecraft **26.2** or **26.3** with Java **25 or later** and [Fabric Loader **0.19.5 or later**](https://fabricmc.net/use/installer/).
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) **1.14.2+kotlin.2.4.21 or later** in your `mods` folder.
-3. Add the HateFrance JAR ending in `+26.2.jar` or `+26.3.jar` and the NoammAddons **1.3.6 or later** Cheat JAR for the same Minecraft version.
+3. Add the HateFrance JAR ending in `+26.2.jar` or `+26.3.jar` and the NoammAddons **1.3.7 or later** Cheat JAR for the same Minecraft version.
     [Download HateFrance](https://github.com/jcnlk/HateFrance/releases) · [Download NoammAddons](https://github.com/Noamm9/NoammAddons/releases)
 4. If you have the old standalone DancingSquared mod, remove its JAR from `mods`.
 5. Launch Minecraft and open the configuration with `/hf` or the HateFrance entry in [Mod Menu](https://modrinth.com/mod/modmenu).
 
-You can use [NoammAddons Loader 1.0.2](https://github.com/Noamm9/NoammAddons-Loader/releases/tag/1.0.2) in place of the NoammAddons JAR, as long as it loads NoammAddons 1.3.6 or later.
+You can use [NoammAddons Loader 1.0.2](https://github.com/Noamm9/NoammAddons-Loader/releases/tag/1.0.2) in place of the NoammAddons JAR, as long as it loads NoammAddons 1.3.7 or later.
 
 ## Features
 
