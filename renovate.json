@@ -3,7 +3,7 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":semanticCommits"],
   "forkProcessing": "enabled",
   "baseBranchPatterns": ["main"],
-  "enabledManagers": ["gradle", "gradle-wrapper", "github-actions", "custom.regex"],
+  "enabledManagers": ["gradle", "github-actions", "custom.regex"],
   "dependencyDashboard": {
     "enabled": true
   },
@@ -14,7 +14,6 @@
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
   "automerge": false,
-  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "customManagers": [
@@ -50,8 +49,8 @@
       "groupName": "CI actions"
     },
     {
-      "matchManagers": ["gradle", "gradle-wrapper", "custom.regex"],
-      "matchDatasources": ["maven", "gradle-version"],
+      "matchManagers": ["gradle", "custom.regex"],
+      "matchDatasources": ["maven"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "Gradle dependencies"
     },
