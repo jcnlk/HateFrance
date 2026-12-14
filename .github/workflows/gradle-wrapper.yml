@@ -1,0 +1,71 @@
+name: Gradle wrapper
+
+# Mend-hosted Renovate may not execute ./gradlew, so its Gradle wrapper updates
+# only change distributionUrl. This workflow adds the matching checksum and
+# wrapper files (gradle-wrapper.jar, gradlew, gradlew.bat).
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "gradle/wrapper/gradle-wrapper.properties"
+
+permissions: {}
+
+concurrency:
+  group: gradle-wrapper-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'renovate/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+
+    steps:
+      - name: Check Out Pull Request Head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Set Up Java 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Update Gradle Wrapper
+        id: wrapper
+        run: bash scripts/update-gradle-wrapper.sh
+
+      - name: Commit and Push Gradle Wrapper
+        if: ${{ steps.wrapper.outputs.changed == 'true' }}
+        env:
+          BRANCH: ${{ github.head_ref }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- gradle/wrapper gradlew gradlew.bat
+          git commit --quiet -m "chore(deps): update gradle wrapper files"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push "https://github.com/$REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
+
+      # Pushes made with GITHUB_TOKEN do not trigger pull_request workflows.
+      - name: Run Pull Request Checks on the New Commit
+        if: ${{ steps.wrapper.outputs.changed == 'true' }}
+        env:
+          BRANCH: ${{ github.head_ref }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for workflow in build.yml workflow-checks.yml renovate-validation.yml; do
+            gh workflow run "$workflow" --ref "$BRANCH"
+          done
