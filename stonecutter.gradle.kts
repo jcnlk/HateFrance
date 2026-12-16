@@ -28,6 +28,7 @@ spotless {
     format("misc") {
         target(
             fileTree("src") { include("**/*.java") },
+            fileTree(".githooks") { include("*") },
             file("gradle.properties"),
             fileTree("versions") {
                 include("*/gradle.properties")
