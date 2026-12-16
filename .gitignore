@@ -50,3 +50,4 @@ replay_*.log
 # Stonecutter generated sources
 
 versions/*/src/
+versions/*/logs/
