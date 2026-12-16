@@ -82,7 +82,10 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.withType<KotlinCompile>().configureEach {
     inputs.property("stonecutterUsesSharedSources", sc.current.isActive)
-    compilerOptions.jvmTarget.set(JvmTarget.fromTarget(targetJavaVersion.toString()))
+    compilerOptions {
+        jvmTarget.set(JvmTarget.fromTarget(targetJavaVersion.toString()))
+        freeCompilerArgs.add("-Wextra")
+    }
 }
 
 tasks.named<JavaExec>("runClient") {
