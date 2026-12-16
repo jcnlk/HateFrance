@@ -56,7 +56,7 @@ internal class ExperimentSolver {
             Mode.CHRONOMATRON -> chronoRoundComplete && chronomatron.size >= (rewardLength ?: MAX_CHAIN)
             // hypixel bug: the "Series of N" clicks are already given after N - 1 (see skyhanni)
             Mode.ULTRASEQUENCER -> control(cells) == GLOWSTONE &&
-                    ultraSize > (rewardLength?.minus(1) ?: MAX_SERIES)
+                ultraSize > (rewardLength?.minus(1) ?: MAX_SERIES)
 
             Mode.NONE -> false
         }
@@ -125,7 +125,8 @@ internal class ExperimentSolver {
     private companion object {
         const val GLOWSTONE = "minecraft:glowstone"
         const val CLOCK = "minecraft:clock"
-        val LEGACY_DYES = setOf("minecraft:ink_sac", "minecraft:cocoa_beans", "minecraft:lapis_lazuli", "minecraft:bone_meal")
+        val LEGACY_DYES =
+            setOf("minecraft:ink_sac", "minecraft:cocoa_beans", "minecraft:lapis_lazuli", "minecraft:bone_meal")
 
         // no more xp after these
         const val MAX_CHAIN = 15

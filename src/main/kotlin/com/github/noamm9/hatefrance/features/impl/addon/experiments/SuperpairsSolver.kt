@@ -134,7 +134,7 @@ internal class SuperpairsSolver {
 
         if (prompt == INSTANT_PROMPT) {
             return singles.firstOrNull()?.takeUnless(::isAvoided) ?: unknown.firstOrNull() ?: wantedPair?.first()
-            ?: singles.firstOrNull() ?: pairs.firstOrNull()?.first()
+                ?: singles.firstOrNull() ?: pairs.firstOrNull()?.first()
         }
         if (first != null) {
             val firstCard = seen[first] ?: return null
@@ -248,7 +248,7 @@ internal class SuperpairsSolver {
     }
 
     private fun isHidden(cell: SuperpairsCell) = cell.itemId == HIDDEN_ITEM ||
-            cell.itemId.endsWith("_stained_glass") && HIDDEN_NAME.matches(cell.name)
+        (cell.itemId.endsWith("_stained_glass") && HIDDEN_NAME.matches(cell.name))
 
     private companion object {
         const val CLICKS_SLOT = 4

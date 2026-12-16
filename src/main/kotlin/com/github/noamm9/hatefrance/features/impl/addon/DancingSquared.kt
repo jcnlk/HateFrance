@@ -55,7 +55,7 @@ object DancingSquared : Feature(
             val player = mc.player
             val wasInMirrorverse = inMirrorverse
             inMirrorverse = LocationUtils.world == WorldType.Rift && player != null &&
-                    player.y >= 32 && player.y < 36 && player.x in -266.0..-260.0 && player.z in -109.0..-103.0
+                player.y >= 32 && player.y < 36 && player.x in -266.0..-260.0 && player.z in -109.0..-103.0
             if (!inMirrorverse) setInactive()
 
             if (inMirrorverse != wasInMirrorverse && debug) {

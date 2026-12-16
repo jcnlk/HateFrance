@@ -28,10 +28,12 @@ import java.util.*
 import kotlin.time.Duration.Companion.milliseconds
 
 // based on https://github.com/jcnlk/quoi/blob/multiversion/src/main/kotlin/quoi/module/impl/general/AutoClicker.kt
-object AutoClicker : Feature(
-    name = "Auto Clicker",
-    description = "Automatically clicks while the configured mouse or keyboard key is held."
-), ICommandProvider {
+object AutoClicker :
+    Feature(
+        name = "Auto Clicker",
+        description = "Automatically clicks while the configured mouse or keyboard key is held."
+    ),
+    ICommandProvider {
     private val breakBlocks by ToggleSetting("Allow Breaking Blocks")
         .withDescription("Keeps left click held while looking at a breakable block.")
     private val stopOnSwap by ToggleSetting("Stop On Item Swap")
@@ -165,10 +167,7 @@ object AutoClicker : Feature(
 
     private enum class WhitelistAction { ADD, REMOVE, CLEAR }
 
-    private fun updateWhitelist(
-        context: CommandContext<FabricClientCommandSource>,
-        action: WhitelistAction
-    ) {
+    private fun updateWhitelist(context: CommandContext<FabricClientCommandSource>, action: WhitelistAction) {
         val side = StringArgumentType.getString(context, "button").lowercase()
         val setting = when (side) {
             "left" -> favLeft
@@ -208,8 +207,7 @@ object AutoClicker : Feature(
             ?: stack.hoverName.string.takeUnless(String::isBlank)
     }
 
-    private fun itemDisplayName(): String =
-        mc.player?.mainHandItem?.hoverName?.string ?: "item"
+    private fun itemDisplayName(): String = mc.player?.mainHandItem?.hoverName?.string ?: "item"
 
     private fun whitelistValues(setting: TextInputSetting): Set<String> {
         val text = setting.value
@@ -232,8 +230,10 @@ object AutoClicker : Feature(
         if (stack.isEmpty) return false
         val values = whitelistValues(if (isLeft) favLeft else favRight)
         if (values.isEmpty()) return false
-        return stack.itemUUID in values || (skyblockId
-            ?: stack.skyblockId) in values || stack.hoverName.string in values
+        return stack.itemUUID in values || (
+            skyblockId
+                ?: stack.skyblockId
+            ) in values || stack.hoverName.string in values
     }
 
     private fun isHeld(keybind: KeybindSetting): Boolean {

@@ -25,10 +25,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
  * Experimentation table menu flow: add-ons, superpairs at the highest stakes, rewards and renewals
  * Missing xp levels are bought in "Bottles of Enchanting" first
  */
-internal class TableFlow(
-    private val playSuperpairs: () -> Boolean,
-    private val renewLimit: () -> Int
-) {
+internal class TableFlow(private val playSuperpairs: () -> Boolean, private val renewLimit: () -> Int) {
     private val xp = XpPurchase()
 
     // longest chain or series of the picked add-on stakes, serums included

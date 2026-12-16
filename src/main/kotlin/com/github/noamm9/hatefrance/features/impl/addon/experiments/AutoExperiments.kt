@@ -220,8 +220,7 @@ object AutoExperiments : Feature(
     private fun later(ms: Long = delay()) =
         DualTime(serverTicks + (ms + MS_PER_TICK - 1) / MS_PER_TICK, System.currentTimeMillis() + ms)
 
-    private fun DualTime?.reached() =
-        this == null || serverTicks >= ticks && System.currentTimeMillis() >= real
+    private fun DualTime?.reached() = this == null || (serverTicks >= ticks && System.currentTimeMillis() >= real)
 
     private fun canClick() = nextClick.reached()
 
