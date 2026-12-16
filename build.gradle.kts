@@ -5,7 +5,6 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     kotlin("jvm")
     id("net.fabricmc.fabric-loom")
-    id("maven-publish")
 }
 
 version = "${project.property("mod_version")}+${sc.current.version}"
@@ -104,15 +103,6 @@ tasks.register<Sync>("collectJar") {
     outputs.upToDateWhen { false }
     from(tasks.jar.flatMap { it.archiveFile })
     into(rootProject.layout.buildDirectory.dir("libs/${sc.current.project}"))
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("mavenJava") {
-            artifactId = project.property("archives_base_name") as String
-            from(components["java"])
-        }
-    }
 }
 
 loom {
