@@ -1,9 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":semanticCommits"],
+  "extends": ["config:recommended", ":semanticCommits"],
   "forkProcessing": "enabled",
   "baseBranchPatterns": ["main"],
-  "enabledManagers": ["gradle", "github-actions", "custom.regex"],
+  "enabledManagers": ["custom.regex"],
   "dependencyDashboard": {
     "enabled": true
   },
@@ -38,32 +38,10 @@
   ],
   "packageRules": [
     {
-      "description": "Annotated properties are owned by the custom manager",
-      "matchManagers": ["gradle"],
-      "matchFileNames": ["gradle.properties", "versions/**/gradle.properties"],
-      "enabled": false
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
-      "groupName": "CI actions"
-    },
-    {
-      "matchManagers": ["gradle", "custom.regex"],
-      "matchDatasources": ["maven"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "Gradle dependencies"
-    },
-    {
       "description": "Review the Kotlin compiler and Fabric Kotlin runtime together",
       "matchPackageNames": ["org.jetbrains.kotlin:kotlin-gradle-plugin", "net.fabricmc:fabric-language-kotlin"],
       "groupName": "Kotlin",
       "separateMajorMinor": false
-    },
-    {
-      "description": "Minecraft ports and the Minecraft-provided native ABI need manual changes",
-      "matchPackageNames": ["com.mojang:minecraft", "org.lwjgl:*"],
-      "enabled": false
     },
     {
       "description": "Fabric Loader updates are managed manually",
@@ -72,17 +50,7 @@
     },
     {
       "description": "Fabric Loom updates are managed manually",
-      "matchPackageNames": ["net.fabricmc:fabric-loom", "net.fabricmc.fabric-loom:net.fabricmc.fabric-loom.gradle.plugin"],
-      "enabled": false
-    },
-    {
-      "description": "NoammAddons release classifiers and required mod versions must be updated together manually",
-      "matchPackageNames": ["com.github.Noamm9:NoammAddons"],
-      "enabled": false
-    },
-    {
-      "description": "Keep the Java toolchain on the version required by these Minecraft targets",
-      "matchDatasources": ["java-version"],
+      "matchPackageNames": ["net.fabricmc:fabric-loom"],
       "enabled": false
     },
     {
@@ -110,13 +78,6 @@
       "matchPackageNames": ["com.terraformersmc:modmenu"],
       "matchFileNames": ["versions/26.3/gradle.properties"],
       "allowedVersions": "/^21\\./"
-    },
-    {
-      "description": "The Renovate validator currently requires Node 24",
-      "matchManagers": ["github-actions"],
-      "matchFileNames": [".github/workflows/renovate-validation.yml"],
-      "matchPackageNames": ["node"],
-      "allowedVersions": "/^24(?:\\.|$)/"
     }
   ]
 }

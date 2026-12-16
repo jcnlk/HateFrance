@@ -48,7 +48,7 @@ dependencies {
     implementation("net.fabricmc:fabric-language-kotlin:${project.property("kotlin_loader_version")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
 
-    runtimeOnly("me.djtheredstoner:DevAuth-fabric:${project.property("devauth_version")}")
+    runtimeOnly(libs.devauth.fabric)
 
     implementation(
         "com.github.Noamm9:NoammAddons:${project.property("noammaddons_version")}:${sc.current.version}-cheat@jar"
