@@ -45,4 +45,4 @@ Use `add` or `remove` for the item you're holding. Use `clear` to empty the sele
 For help, contact `jcnlk` on Discord or [open an issue](https://github.com/jcnlk/HateFrance/issues).
 
 The original DancingSquared implementation was created by [Noamm](https://github.com/Noamm9).
-HateFrance is released under [CC0 1.0](LICENSE).
+HateFrance is released under the [GNU General Public License v3.0](LICENSE).
