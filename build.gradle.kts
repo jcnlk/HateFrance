@@ -20,6 +20,7 @@ java {
 }
 
 repositories {
+    mavenCentral()
     maven { url = uri("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1") }
     ivy("https://github.com/Noamm9/NoammAddons/releases/download") {
         name = "NoammAddonsReleases"
