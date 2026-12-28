@@ -34,9 +34,26 @@
       "datasourceTemplate": "npm",
       "depNameTemplate": "renovate",
       "versioningTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^versions/[^/]+/gradle\\.properties$/", "/^README\\.md$/"],
+      "matchStrings": [
+        "noammaddons(?:_mod)?_version=(?<currentValue>[^\\s]+)",
+        "NoammAddons (?:\\*\\*)?(?<currentValue>\\d+\\.\\d+\\.\\d+) or later"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "NoammAddons",
+      "packageNameTemplate": "Noamm9/NoammAddons"
     }
   ],
   "packageRules": [
+    {
+      "description": "Propose NoammAddons releases as soon as they are published",
+      "matchPackageNames": ["Noamm9/NoammAddons"],
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null
+    },
     {
       "description": "Review the Kotlin compiler and Fabric Kotlin runtime together",
       "matchPackageNames": ["org.jetbrains.kotlin:kotlin-gradle-plugin", "net.fabricmc:fabric-language-kotlin"],
